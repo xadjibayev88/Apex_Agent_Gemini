@@ -1,12 +1,5 @@
 [
  {
-  "time": "2026-11-15T01:21:48.882145+05:00",
-  "summary": "Metaplanet swings to $170M loss as Bitcoin sale hits earnings",
-  "link": "https://cointelegraph.com/news/metaplanet-swings-170m-loss-bitcoin-sale-earnings?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-  "ig": true,
-  "tg": true
- },
- {
   "time": "2026-11-15T16:54:47.492074+05:00",
   "summary": "Bitcoin falls to four-month low near $62K as crypto selloff deepens",
   "link": "https://cointelegraph.com/markets/bitcoin-four-month-low-62k-crypto-market-selloff?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -696,6 +689,13 @@
   "time": "2026-11-28T17:17:05.479561+05:00",
   "summary": "Bitcoin price falls below $60,000 as whales buy dip, ETF outflows mount",
   "link": "https://www.investing.com/news/cryptocurrency-news/bitcoin-price-today-falls-below-60k-as-whales-buy-dip-etf-outflows-mount-5054180",
+  "ig": true,
+  "tg": true
+ },
+ {
+  "time": "2026-11-29T01:19:32.438312+05:00",
+  "summary": "Bitcoin price drops below $59K as Anthropic joins tech stock rebound",
+  "link": "https://cointelegraph.com/markets/bitcoin-price-below-59k-anthropic-tech-stock-rebound?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
   "ig": true,
   "tg": true
  }
