@@ -59,7 +59,15 @@ jobs:
           .claude/office-memory.jsonl: read it before working and follow it. If the task needs a skill no
           office agent has, pick one from .claude/agents-library/INDEX.md and copy it into .claude/agents. Answer the owner in Uzbek (Latin script).
           MD
+      - name: Mirai kaliti (bo'lsa obuna limiti ishlatilmaydi)
+        env: { MIRAI: "${{ secrets.MIRAI_API_KEY }}" }
+        run: |
+          m=$(printf '%s' "$MIRAI" | tr -d '[:space:]')
+          if [ -n "$m" ]; then echo "::add-mask::$m"; { echo "MIRAI_KEY=$m"; echo "ANTHROPIC_BASE_URL=https://api.miraiapi.com"
+            for v in OPUS SONNET HAIKU; do echo "ANTHROPIC_DEFAULT_${v}_MODEL=claude-opus-5.5"; done; } >> "$GITHUB_ENV"; fi
       - uses: anthropics/claude-code-action@v1
         with:
-          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ env.MIRAI_KEY == '' && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
+          anthropic_api_key: ${{ env.MIRAI_KEY || secrets.ANTHROPIC_API_KEY }}
+          plugin_marketplaces: https://github.com/DietrichGebert/ponytail.git
+          plugins: ponytail@ponytail
