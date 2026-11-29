@@ -1,12 +1,5 @@
 [
  {
-  "time": "2026-11-15T23:58:40.557412+05:00",
-  "summary": "UK, Singapore, and Thailand central banks test cross-border FX settlement as stablecoins gain ground",
-  "link": "https://www.coindesk.com/policy/2026/11/14/uk-singapore-and-thailand-central-banks-test-cross-border-fx-settlement-as-stablecoins-gain-ground",
-  "ig": false,
-  "tg": true
- },
- {
   "time": "2026-11-16T00:54:58.924800+05:00",
   "summary": "RWA protocol stUSDT winds down three years after $2.3B TVL peak",
   "link": "https://cointelegraph.com/news/rwa-protocol-stusdt-winds-down-three-years-after-23b-tvl-peak?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -697,6 +690,13 @@
   "summary": "Volatile stock market confronts jobs data, rate view as next tests",
   "link": "https://www.investing.com/news/economy-news/volatile-stock-market-confronts-jobs-data-rate-view-as-next-tests-5054510",
   "ig": false,
+  "tg": true
+ },
+ {
+  "time": "2026-11-29T21:30:25.429768+05:00",
+  "summary": "AI agents can already move money — who is accountable when they get it wrong?",
+  "link": "https://cointelegraph.com/opinion/ai-agents-can-already-move-money-who-is-accountable-when-they-get-it-wrong?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "ig": true,
   "tg": true
  }
 ]
