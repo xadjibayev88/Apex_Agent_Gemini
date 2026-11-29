@@ -1,12 +1,5 @@
 [
  {
-  "time": "2026-11-16T20:35:48.492223+05:00",
-  "summary": "Zelle picks Solana for ZelleUSD stablecoin and international payments",
-  "link": "https://cointelegraph.com/news/zelle-solana-zelleusd-stablecoin-international-payments?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-  "ig": true,
-  "tg": true
- },
- {
   "time": "2026-11-16T22:27:54.330004+05:00",
   "summary": "Bitcoin price fails to hold $65K as US stocks drop further on AI nerves",
   "link": "https://cointelegraph.com/markets/bitcoin-price-fails-to-hold-65k-us-stocks-drop-on-ai-nerves?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -696,6 +689,13 @@
   "time": "2026-11-30T01:41:40.080155+05:00",
   "summary": "ASEAN+3 agrees on initiative to explore crypto payments cooperation",
   "link": "https://cointelegraph.com/news/asean3-agrees-on-initiative-to-explore-crypto-payments-cooperation?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "ig": false,
+  "tg": true
+ },
+ {
+  "time": "2026-11-30T02:54:13.183423+05:00",
+  "summary": "Bitcoin price hovers near $59k as investor losses fuel bottom debate",
+  "link": "https://www.investing.com/news/cryptocurrency-news/bitcoin-price-hovers-near-59k-as-investor-losses-fuel-bottom-debate-5054491",
   "ig": false,
   "tg": true
  }
