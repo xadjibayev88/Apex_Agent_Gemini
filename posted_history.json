@@ -1,12 +1,5 @@
 [
  {
-  "time": "2026-11-16T17:40:34.232879+05:00",
-  "summary": "Bitcoin slips after rebounding from July 14 low that triggered $2 billion of liquidations",
-  "link": "https://www.coindesk.com/markets/2026/11/16/bitcoin-slips-to-usd64-000-after-usd2-billion-weekend-flush",
-  "ig": true,
-  "tg": true
- },
- {
   "time": "2026-11-16T19:00:10.557494+05:00",
   "summary": "BTC price tags 18-week low into Nvidia earnings: Three things to know in Bitcoin this week",
   "link": "https://cointelegraph.com/markets/btc-price-18-week-low-nvidia-three-things-know-bitcoin-this-week?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -697,6 +690,13 @@
   "summary": "A stock-market bottom could be forming — but the Fed remains a wild card",
   "link": "https://www.marketwatch.com/story/a-stock-market-bottom-could-be-forming-but-the-fed-remains-a-wild-card-d777b6b8?mod=mw_rss_topstories",
   "ig": false,
+  "tg": true
+ },
+ {
+  "time": "2026-11-30T00:34:31.381670+05:00",
+  "summary": "Top cryptographers form review group as rumors swirl over AI breakthroughs in encryption",
+  "link": "https://www.coindesk.com/tech/2026/11/29/top-cryptographers-form-review-group-as-rumors-swirl-over-ai-breakthroughs-in-encryption",
+  "ig": true,
   "tg": true
  }
 ]
