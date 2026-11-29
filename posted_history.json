@@ -1,12 +1,5 @@
 [
  {
-  "time": "2026-11-15T19:58:39.969162+05:00",
-  "summary": "Gold and silver are supposed to protect against inflation. So why are both metals tumbling instead?",
-  "link": "https://www.marketwatch.com/story/gold-and-silver-are-supposed-to-protect-against-inflation-so-why-are-both-metals-tumbling-instead-1735eca7?mod=mw_rss_topstories",
-  "ig": true,
-  "tg": true
- },
- {
   "time": "2026-11-15T21:36:33.534072+05:00",
   "summary": "Nvidia is gearing up for one of Wall Street’s most anticipated earnings calls in years",
   "link": "https://www.marketwatch.com/story/nvidia-is-gearing-up-for-one-of-wall-streets-most-anticipated-earnings-calls-in-years-91855b1e?mod=mw_rss_topstories",
@@ -696,6 +689,13 @@
   "time": "2026-11-29T12:24:08.532188+05:00",
   "summary": "The S&P 500 is in a correction. Bear markets and recessions don't always follow",
   "link": "https://www.cnbc.com/2026/11/27/the-sp-500-is-in-a-correction-bear-markets-and-recessions-dont-always-follow.html",
+  "ig": true,
+  "tg": true
+ },
+ {
+  "time": "2026-11-29T18:17:48.440205+05:00",
+  "summary": "Trump-linked crypto token WLFI plunges 50% to record lows",
+  "link": "https://www.coindesk.com/markets/2026/11/28/trump-linked-crypto-token-wlfi-plunges-over-50",
   "ig": true,
   "tg": true
  }
