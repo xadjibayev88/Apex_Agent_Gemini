@@ -1,12 +1,5 @@
 [
  {
-  "time": "2026-11-15T21:36:33.534072+05:00",
-  "summary": "Nvidia is gearing up for one of Wall Street’s most anticipated earnings calls in years",
-  "link": "https://www.marketwatch.com/story/nvidia-is-gearing-up-for-one-of-wall-streets-most-anticipated-earnings-calls-in-years-91855b1e?mod=mw_rss_topstories",
-  "ig": false,
-  "tg": true
- },
- {
   "time": "2026-11-15T23:00:22.139860+05:00",
   "summary": "How Nvidia turmoil and a Democratic Congress could reshape the AI trade, according to ETF experts",
   "link": "https://www.cnbc.com/2026/11/14/nvidia-ai-trade-data-centers-congress.html",
@@ -697,6 +690,13 @@
   "summary": "Trump-linked crypto token WLFI plunges 50% to record lows",
   "link": "https://www.coindesk.com/markets/2026/11/28/trump-linked-crypto-token-wlfi-plunges-over-50",
   "ig": true,
+  "tg": true
+ },
+ {
+  "time": "2026-11-29T19:34:16.396832+05:00",
+  "summary": "Pots Money IBS exploit drains $5.71M in USDT on BNB Chain",
+  "link": "https://cointelegraph.com/news/pots-money-ibs-exploit-drains-571m-in-usdt-on-bnb-chain?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "ig": false,
   "tg": true
  }
 ]
