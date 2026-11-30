@@ -1,12 +1,5 @@
 [
  {
-  "time": "2026-11-16T22:27:54.330004+05:00",
-  "summary": "Bitcoin price fails to hold $65K as US stocks drop further on AI nerves",
-  "link": "https://cointelegraph.com/markets/bitcoin-price-fails-to-hold-65k-us-stocks-drop-on-ai-nerves?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
-  "ig": false,
-  "tg": true
- },
- {
   "time": "2026-11-16T23:37:18.299950+05:00",
   "summary": "Strategy buys $33M in Bitcoin, spends $228M on STRC buybacks",
   "link": "https://cointelegraph.com/news/strategy-buy-485-bitcoin-228-million-strc-buyback?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
@@ -697,6 +690,13 @@
   "summary": "Bitcoin price hovers near $59k as investor losses fuel bottom debate",
   "link": "https://www.investing.com/news/cryptocurrency-news/bitcoin-price-hovers-near-59k-as-investor-losses-fuel-bottom-debate-5054491",
   "ig": false,
+  "tg": true
+ },
+ {
+  "time": "2026-11-30T13:29:11.279797+05:00",
+  "summary": "Bitcoin climbs back above $60,000 as AI rebound lifts Asian stocks",
+  "link": "https://www.coindesk.com/markets/2026/11/30/bitcoin-climbs-back-above-usd60-000-as-ai-rebound-lifts-asian-stocks",
+  "ig": true,
   "tg": true
  }
 ]
