@@ -16,5 +16,5 @@ jobs:
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CHAT: ${{ secrets.TELEGRAM_CHANNEL }}
         run: |
-          r=$(curl -s -F "chat_id=$CHAT" -F "photo=@assets/brand/apex-avatar-2026-12-04.png" "https://api.telegram.org/bot$TOKEN/setChatPhoto")
+          r=$(curl -s --form-string "chat_id=$CHAT" -F "photo=@assets/brand/apex-avatar-2026-12-04.png" "https://api.telegram.org/bot$TOKEN/setChatPhoto")
           echo "$r" | python3 -c "import json,sys; d=json.load(sys.stdin); print('ok' if d.get('ok') else 'XATO: '+str(d.get('description'))); sys.exit(0 if d.get('ok') else 1)"
