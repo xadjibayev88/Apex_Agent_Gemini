@@ -1,0 +1,20 @@
+name: Telegram kanal rasmi (bir martalik)
+# Egasi buyrug'i 2026-12-04: yangi Apex logosi kanal rasmiga qo'yiladi. Kanal boti (TELEGRAM_BOT_TOKEN) bilan.
+on:
+  push:
+    branches: [ccr-55e59114-od7oor]
+    paths: [".github/workflows/tg-avatar.yml", "assets/brand/apex-avatar-2026-12-04.png"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  photo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHANNEL }}
+        run: |
+          r=$(curl -s -F "chat_id=$CHAT" -F "photo=@assets/brand/apex-avatar-2026-12-04.png" "https://api.telegram.org/bot$TOKEN/setChatPhoto")
+          echo "$r" | python3 -c "import json,sys; d=json.load(sys.stdin); print('ok' if d.get('ok') else 'XATO: '+str(d.get('description'))); sys.exit(0 if d.get('ok') else 1)"
