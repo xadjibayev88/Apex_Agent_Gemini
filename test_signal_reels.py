@@ -145,3 +145,16 @@ def test_unlinked_result_goes_to_the_only_recent_open_signal():
     assert key == "189" and res["target"] == 1
     st["signals"]["190"] = {"sig": sr.parse_signal(MASK), "media_id": "2", "results": [], "time": (NOW - timedelta(hours=1)).isoformat()}
     assert sr.find_result([msg(501, APT_RESULT)], st) is None  # ikkita ochiq signal: taxmin qilinmaydi
+
+
+UZ_MULTI = ("🟢 $APT -> LONG\n❇️Kirish nuqtasi : 0.3513\n✅Take Profit:\n0.3706\n0.3899\n0.4092\n🛑Stop Loss: 0.332\n\n"
+            "🤖Signal #46 | 16x | stop 5.49%\n\n📲 https://example.com/signals")
+UZ_ONE = ("🔴 $OP -> SHORT ❇️Kirish nuqtasi : 0.06466 ✅Take Profit: 0.06124 0.05781 0.05438 🛑Stop Loss: 0.0681  "
+          "🤖Signal #38 | 16x | stop 5.32%")
+
+
+def test_parse_uzbek_signal_formats():
+    a = sr.parse_signal(UZ_MULTI)
+    assert a == {"symbol": "APTUSDT", "side": "LONG", "entry": 0.3513, "stop": 0.332, "targets": [0.3706, 0.3899, 0.4092]}
+    b = sr.parse_signal(UZ_ONE)
+    assert b["side"] == "SHORT" and b["stop"] == 0.0681 and b["targets"] == [0.06124, 0.05781, 0.05438]
