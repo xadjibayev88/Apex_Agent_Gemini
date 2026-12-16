@@ -43,7 +43,18 @@ jobs:
           GEMINI_API_KEY: x
           TELEGRAM_BOT_TOKEN: x
           TELEGRAM_CHANNEL: x
+      - name: Instagram tokenini tekshirish
+        id: tok
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' "https://graph.instagram.com/me?fields=id&access_token=$IG_ACCESS_TOKEN")
+          if [ "$code" = "200" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Instagram tokeni ishlamayapti (HTTP $code). Joylash o'tkazib yuborildi — IG_ACCESS_TOKEN secret'ini yangilang."
+          fi
       - run: python signal_reels.py
+        if: ${{ steps.tok.outputs.ok == 'true' || github.event.inputs.dry_run == '1' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
