@@ -8,7 +8,7 @@ NOW = datetime(2026, 11, 10, 15, 0, tzinfo=timezone.utc)
 
 def page(*posts):
     return "".join(
-        f'<div class="tgme_widget_message js-widget_message" data-post="Apex_Trader_Uz/{i}" data-view="x">'
+        f'<div class="tgme_widget_message js-widget_message" data-post="Apexory_AI/{i}" data-view="x">'
         f'<div class="tgme_widget_message_text js-message_text" dir="auto">{t}</div>'
         f'<a class="tgme_widget_message_date"><time datetime="{ts.isoformat()}" class="time">12:00</time></a></div>'
         for i, t, ts in posts)
@@ -48,7 +48,7 @@ def test_old_signals_and_limits():
 
 def test_caption_has_disclaimer_and_no_promises():
     c = sr.caption_for(sr.parse_signal(MASK))
-    assert "moliyaviy maslahat emas" in c and "kafolat" not in c.lower() and "t.me/Apex_Trader_Uz" in c
+    assert "moliyaviy maslahat emas" in c and "kafolat" not in c.lower() and "t.me/Apexory_AI" in c
 
 
 JTO = "📈 JTO LONG плечо x25\n\nТочка входа: рынок (0.3388)\n\nТаргет 1: 0.3423\nТаргет 2: 0.3474\nТаргет 3: 0.3620\n\nСтоп: 0.3202\n\nМоя маржа: 700$\nБанк марафона: 7545.14$"
@@ -91,8 +91,8 @@ def test_result_message_is_held_while_signal_posts():
 
 
 def test_reply_id_parsed_from_html():
-    html_ = ('<div class="tgme_widget_message" data-post="Apex_Trader_Uz/9"><a class="tgme_widget_message_reply user-select" '
-             'href="https://t.me/Apex_Trader_Uz/189"><div class="tgme_widget_message_metatext js-message_reply_text">x</div></a>'
+    html_ = ('<div class="tgme_widget_message" data-post="Apexory_AI/9"><a class="tgme_widget_message_reply user-select" '
+             'href="https://t.me/Apexory_AI/189"><div class="tgme_widget_message_metatext js-message_reply_text">x</div></a>'
              f'<div class="tgme_widget_message_text js-message_text" dir="auto">Тейк 1 взят</div><time datetime="{NOW.isoformat()}"></time></div>')
     assert sr.parse_channel_html(html_)[0]["reply_to"] == 189
 

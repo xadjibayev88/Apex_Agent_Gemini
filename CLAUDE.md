@@ -1,6 +1,6 @@
 # Apex_Agent_Gemini — Claude uchun
 
-Egasi o'zbekcha yozadi; javoblar o'zbekcha (lotin). Bu repo **@Apex_Trader_Uz (Telegram) va @apextrader_uz (Instagram)** savdo kanallarining avtomatlari. Ofis qoidalari va umumiy miya: `xadjibayev88/status-videos` (CLAUDE.md, `brain/memory.jsonl`).
+Egasi o'zbekcha yozadi; javoblar o'zbekcha (lotin). Bu repo **@Apexory_AI (Telegram) va @apextrader_uz (Instagram)** savdo kanallarining avtomatlari. Ofis qoidalari va umumiy miya: `xadjibayev88/status-videos` (CLAUDE.md, `brain/memory.jsonl`).
 
 - `main.yml` → `rss_agent.py`, `rss_ig_agent.py`, `gemini_agent.py`: savdo yangiliklari postlari.
 - `signals.yml` → signal, natija va promo Reels (`reel_fx.py`, `promo/`).

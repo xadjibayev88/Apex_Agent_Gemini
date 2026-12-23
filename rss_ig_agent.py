@@ -39,6 +39,9 @@ import requests
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 CHANNEL = os.environ["TELEGRAM_CHANNEL"]
+# Kanal 2026-12-23 da @Apex_Trader_Uz dan @Apexory_AI ga o'tdi; sozlamada eski nom qolgan bo'lsa almashtiriladi
+if CHANNEL.lstrip("@").lower() == "apex_trader_uz":
+    CHANNEL = "@Apexory_AI"
 TZ = ZoneInfo(os.environ.get("TIMEZONE", "Asia/Tashkent"))
 MODEL = os.environ.get("MODEL", "gemini-3.8-flash")
 # Zaxira modellar: Flash-Lite va Gemma'ning kunlik kvotasi alohida, Flash band yoki kvota tugaganda ham ishlaydi

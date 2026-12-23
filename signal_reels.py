@@ -15,7 +15,7 @@ from datetime import datetime, timedelta, timezone
 
 import requests
 
-CHANNEL = os.environ.get("SIGNAL_CHANNEL", "Apex_Trader_Uz").lstrip("@")
+CHANNEL = os.environ.get("SIGNAL_CHANNEL", "Apexory_AI").lstrip("@")
 STATE_FILE = "signal_reels_state.json"
 MAX_SIGNAL_REELS = int(os.environ.get("MAX_SIGNAL_REELS", "3"))
 GAP_MINUTES = int(os.environ.get("SIGNAL_GAP_MINUTES", "60"))

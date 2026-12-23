@@ -22,7 +22,7 @@ def test_quiz_correct_answer_survives_shuffle():
 def test_buttons_keep_affiliate_and_channel_invite():
     kb = json.loads(fs.keyboard())["inline_keyboard"]
     assert kb[0][0]["url"] == fs.AFFILIATE and "hamkorlik" in kb[0][0]["text"]
-    assert kb[1][0]["url"] == "https://t.me/Apex_Trader_Uz"
+    assert kb[1][0]["url"] == "https://t.me/Apexory_AI"
 
 
 def test_card_renders(tmp_path):

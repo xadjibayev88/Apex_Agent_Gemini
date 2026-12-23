@@ -20,8 +20,11 @@ from PIL import Image, ImageDraw, ImageFont
 
 TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 CHAT = os.environ.get("TELEGRAM_CHANNEL", "").strip()
+# Kanal 2026-12-23 da @Apex_Trader_Uz dan @Apexory_AI ga o'tdi; sozlamada eski nom qolgan bo'lsa almashtiriladi
+if CHAT.lstrip("@").lower() == "apex_trader_uz":
+    CHAT = "@Apexory_AI"
 AFFILIATE = os.environ.get("AFFILIATE_LINK", "https://affs.click/AeH5W").strip()
-INVITE = os.environ.get("CHANNEL_INVITE", "https://t.me/Apex_Trader_Uz").strip()
+INVITE = os.environ.get("CHANNEL_INVITE", "https://t.me/Apexory_AI").strip()
 BRAND = os.environ.get("BRAND_NAME", "ApexTrader_Uz")
 TZ = ZoneInfo(os.environ.get("TIMEZONE", "Asia/Tashkent"))
 DRY_RUN = os.environ.get("DRY_RUN", "") == "1"
