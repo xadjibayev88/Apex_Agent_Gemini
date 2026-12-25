@@ -267,6 +267,18 @@ PROMO_CAPTION = (f"Kunlik savdo signallari, kripto va oltin tahlili, bozor yangi
                  f"Telegram kanal: t.me/{CHANNEL} (havola profilda)\n\n{DISCLAIMER}\n\n{HASHTAGS}")
 
 
+def video(base, path: str, ssenariy, eski) -> None:
+    """3D studiya usulidagi video (kino_reels.py); u ishlamasa eski usul — Reels baribir chiqadi."""
+    try:
+        import kino_reels
+
+        kino_reels.chiz(ssenariy(kino_reels), path, base.find_music())
+        print("3D studiya usulida yasaldi")
+    except Exception as e:  # noqa: BLE001 — dvigatel xatosi Reels'ni to'xtatmasin
+        print(f"::warning::3D studiya ishlamadi ({type(e).__name__}: {str(e)[:200]}), eski usul ishlatildi")
+        eski()
+
+
 # ---------------------------------------------------------------- asosiy
 def main() -> int:
     import rss_ig_agent as base  # Instagram, repo va shrift yordamchilari (mavjud avtomatdan)
@@ -300,7 +312,8 @@ def main() -> int:
         kind, caption = "signal", caption_for(sig)
         when = m["time"].astimezone(base.TZ).strftime("%H:%M")
         print(f"Signal: {sig['symbol']} {sig['side']} (xabar {m['id']})")
-        signal_fx.make_signal_reel(sig, base.BRAND, CHANNEL, path, base.ffmpeg_exe(), base.FONT_PATHS, base.find_music(), when)
+        video(base, path, lambda k: k.signal(sig, when, m["id"]),
+              lambda: signal_fx.make_signal_reel(sig, base.BRAND, CHANNEL, path, base.ffmpeg_exe(), base.FONT_PATHS, base.find_music(), when))
         after = lambda media_id: state["signals"].update({str(m["id"]): {"sig": sig, "media_id": media_id, "when": when, "time": m["time"].isoformat(), "results": []}})  # noqa: E731
     elif result:
         m, key, res = result
@@ -308,8 +321,9 @@ def main() -> int:
         sig = entry["sig"]
         kind, caption = "result", result_caption(sig, res)
         print(f"Natija: {sig['symbol']} {res['outcome']} (signal xabari {key}, natija xabari {m['id']}, target={res['target']}, foiz={res['pct']})")
-        signal_fx.make_signal_reel(sig, base.BRAND, CHANNEL, path, base.ffmpeg_exe(), base.FONT_PATHS, base.find_music(),
-                                   entry.get("when", ""), result=res)
+        video(base, path, lambda k: k.natija(sig, res, entry.get("when", ""), m["id"]),
+              lambda: signal_fx.make_signal_reel(sig, base.BRAND, CHANNEL, path, base.ffmpeg_exe(), base.FONT_PATHS, base.find_music(),
+                                                 entry.get("when", ""), result=res))
 
         def after(_media_id, m=m, entry=entry, res=res, caption=caption):
             entry.setdefault("results", []).append(result_mark(res))
@@ -318,7 +332,8 @@ def main() -> int:
     elif state.get("promo_day") != now.date().isoformat() and now.hour >= PROMO_HOUR:
         kind, caption = "promo", PROMO_CAPTION
         print("Bugungi chorlov Reels")
-        signal_fx.make_promo_reel(base.BRAND, CHANNEL, path, base.ffmpeg_exe(), base.FONT_PATHS, base.find_music(), seed=now.toordinal())
+        video(base, path, lambda k: k.chorlov(now.toordinal()),
+              lambda: signal_fx.make_promo_reel(base.BRAND, CHANNEL, path, base.ffmpeg_exe(), base.FONT_PATHS, base.find_music(), seed=now.toordinal()))
         state["promo_day"] = now.date().isoformat()
     else:
         print("Yangi signal/natija yo'q (yoki limit), chorlov ham bugun chiqqan/vaqti kelmagan")

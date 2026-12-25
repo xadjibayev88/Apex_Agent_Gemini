@@ -32,7 +32,7 @@ concurrency:
 jobs:
   reels:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -56,7 +56,24 @@ jobs:
           n=$(gh issue list --state open --search "\"$SARLAVHA\" in:title" --json number --jq '.[0].number // empty')
           if [ "$HOLAT" = "olik" ] && [ -z "$n" ]; then gh issue create --title "$SARLAVHA" --body-file .github/eslatma/ig.md
           elif [ "$HOLAT" = "ok" ] && [ -n "$n" ]; then gh issue close "$n" --comment "Kalit yana ishlayapti, avtomat davom etmoqda."; fi
-      - run: python -m pytest -q test_signal_reels.py test_token_tekshir.py
+      - name: 3D studiya dvigateli (inbox-agent/office/kino)
+        if: ${{ steps.kalit.outputs.ig != 'olik' || github.event.inputs.dry_run == '1' }}
+        uses: actions/checkout@v4
+        with:
+          repository: xadjibayev88/inbox-agent
+          path: studiya
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            office/kino
+            office/mix.py
+      - name: Tovushlar
+        if: ${{ steps.kalit.outputs.ig != 'olik' || github.event.inputs.dry_run == '1' }}
+        uses: actions/checkout@v4
+        with:
+          repository: xadjibayev88/gotopic
+          path: tovush
+          sparse-checkout: media/sfx
+      - run: python -m pytest -q test_signal_reels.py test_token_tekshir.py test_kino_reels.py
         if: ${{ steps.kalit.outputs.ig != 'olik' || github.event.inputs.dry_run == '1' }}
         env:
           GEMINI_API_KEY: x
