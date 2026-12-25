@@ -14,6 +14,7 @@ on:
         default: ""
 permissions:
   contents: write
+  issues: write
 concurrency:
   group: post-agent
   cancel-in-progress: false
@@ -27,8 +28,26 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests pillow pytest
-      - run: python -m pytest -q test_forex_school.py
+      - name: Telegram kalitini tekshirish
+        id: kalit
+        run: python token_tekshir.py tg
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      - name: Kalit haqida bitta eslatma (issue)
+        if: ${{ always() && github.event_name == 'schedule' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          HOLAT: ${{ steps.kalit.outputs.tg }}
+          SARLAVHA: "Telegram bot kaliti eskirgan: Forex maktabi darslari chiqmayapti"
+        run: |
+          n=$(gh issue list --state open --search "\"$SARLAVHA\" in:title" --json number --jq '.[0].number // empty')
+          if [ "$HOLAT" = "olik" ] && [ -z "$n" ]; then gh issue create --title "$SARLAVHA" --body-file .github/eslatma/tg.md
+          elif [ "$HOLAT" = "ok" ] && [ -n "$n" ]; then gh issue close "$n" --comment "Kalit yana ishlayapti, avtomat davom etmoqda."; fi
+      - run: python -m pytest -q test_forex_school.py test_token_tekshir.py
       - run: python forex_school.py
+        if: ${{ steps.kalit.outputs.tg != 'olik' || github.event.inputs.dry_run == '1' }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL: ${{ secrets.TELEGRAM_CHANNEL }}

@@ -25,6 +25,7 @@ on:
         default: "0"
 permissions:
   contents: write
+  issues: write
 concurrency:
   group: post-agent   # yangiliklar avtomati bilan bir vaqtda repoga yozmasin
   cancel-in-progress: false
@@ -38,12 +39,31 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests pillow imageio-ffmpeg pytest
-      - run: python -m pytest -q test_signal_reels.py
+      - name: Instagram kalitini tekshirish
+        id: kalit
+        run: python token_tekshir.py ig
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      - name: Kalit haqida bitta eslatma (issue)
+        if: ${{ always() && github.event_name == 'schedule' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          HOLAT: ${{ steps.kalit.outputs.ig }}
+          SARLAVHA: "Instagram kaliti eskirgan: Reels chiqmayapti"
+        run: |
+          n=$(gh issue list --state open --search "\"$SARLAVHA\" in:title" --json number --jq '.[0].number // empty')
+          if [ "$HOLAT" = "olik" ] && [ -z "$n" ]; then gh issue create --title "$SARLAVHA" --body-file .github/eslatma/ig.md
+          elif [ "$HOLAT" = "ok" ] && [ -n "$n" ]; then gh issue close "$n" --comment "Kalit yana ishlayapti, avtomat davom etmoqda."; fi
+      - run: python -m pytest -q test_signal_reels.py test_token_tekshir.py
+        if: ${{ steps.kalit.outputs.ig != 'olik' || github.event.inputs.dry_run == '1' }}
         env:
           GEMINI_API_KEY: x
           TELEGRAM_BOT_TOKEN: x
           TELEGRAM_CHANNEL: x
       - run: python signal_reels.py
+        if: ${{ steps.kalit.outputs.ig != 'olik' || github.event.inputs.dry_run == '1' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
